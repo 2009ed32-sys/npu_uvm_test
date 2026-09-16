@@ -180,8 +180,9 @@ class renewal_result_scoreboard #(
         end
 
         kernel_position_count = layer_config.kernel_width * layer_config.kernel_height;
-        `uvm_info("LAYER_MATRIX", $sformatf("WEIGHT %0dx%0dx%0d (output_channel,y,x,input_channel; signed INT8)",
-            layer_config.kernel_width, layer_config.kernel_height, layer_config.output_channels), UVM_NONE)
+        `uvm_info("LAYER_MATRIX", $sformatf("WEIGHT count=%0d size=%0dx%0dx%0d (output_channel,y,x,input_channel; signed INT8)",
+            layer_config.kernel_count, layer_config.kernel_width, layer_config.kernel_height,
+            layer_config.input_channels), UVM_NONE)
         for (int output_channel = 0; output_channel < layer_config.output_channels; output_channel++) begin
             for (int y = 0; y < layer_config.kernel_height; y++) begin
                 for (int x = 0; x < layer_config.kernel_width; x++) begin

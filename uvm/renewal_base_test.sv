@@ -30,13 +30,14 @@ class renewal_base_test extends uvm_test;
         `uvm_info(
             "BASE_TEST",
             $sformatf(
-                "scenario=%0d input=%0dx%0dx%0d kernel=%0dx%0d output=%0dx%0dx%0d stride=%0dx%0d pad=%0d,%0d,%0d,%0d data_pattern=%08h weight_pattern=%08h",
+                "scenario=%0d input=%0dx%0dx%0d kernel=%0dx%0d kernel_count=%0d output=%0dx%0dx%0d stride=%0dx%0d pad=%0d,%0d,%0d,%0d data_pattern=%08h weight_pattern=%08h",
                 scenario,
                 layer_config.input_width,
                 layer_config.input_height,
                 layer_config.input_channels,
                 layer_config.kernel_width,
                 layer_config.kernel_height,
+                layer_config.kernel_count,
                 layer_config.output_width,
                 layer_config.output_height,
                 layer_config.output_channels,

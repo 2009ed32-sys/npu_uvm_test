@@ -91,6 +91,7 @@ class renewal_layer_config extends uvm_object;
     endfunction
 
     function void finalize_config();
+        kernel_count = output_channels;
         output_width =
             ((input_width + pad_left + pad_right - kernel_width) / stride_x) + 1;
         output_height =

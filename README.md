@@ -91,11 +91,11 @@ The test passes when the final report contains no `UVM_ERROR` or `UVM_FATAL` and
 
 | Value | Configuration |
 |---:|---|
-| `0` | Directed 5x5 input, 3x3 kernel, 32 input channels |
+| `0` | Directed 5x5 input, one 3x3 kernel, 32 input channels |
 | `1` | Random layer constrained to avoid CBUF refill |
 | `2` | Random layer constrained to avoid CBUF refill; current default |
 
-Randomized fields include input/kernel dimensions, output channel count, stride, padding, and data/weight patterns. Input channels remain fixed at 32 for the current datapath.
+Randomized fields include input/kernel dimensions, kernel count (`output_channels`), stride, padding, and data/weight patterns. Input channels remain fixed at 32 for the current datapath.
 
 ## Simulation Result
 
@@ -103,7 +103,8 @@ Vivado 2023.1에서 저장소의 `create_project.tcl`로 프로젝트와 IP outp
 
 ```text
 input          = 6 x 6 x 32
-kernel         = 2 x 2 x 32
+kernel size    = 2 x 2 x 32
+kernel count   = 4
 output         = 6 x 4 x 4
 stride         = 1 x 2
 padding        = left 1, right 0, top 1, bottom 1
