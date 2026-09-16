@@ -1,0 +1,26 @@
+# Vivado generated data
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+*.dcp
+
+# Local build directory created by the Tcl scripts
+build/
+
+# Simulator working libraries
+xsim.dir/
+webtalk*.xml
+webtalk*.jou
+
+# Python cache
+__pycache__/
+*.pyc
