@@ -35,10 +35,10 @@ module CACC #(
     localparam int METADATA_WIDTH = TAG_WIDTH + MACCELL_NUM;
 
     // Store all MACCells in one packed word for block RAM inference.
-    (* ram_style = "block" *) logic [(MACCELL_NUM*PSUM_WIDTH)-1:0]
-        delivery_memory [0:DELIVERY_DEPTH-1];
-    (* ram_style = "block" *) logic [METADATA_WIDTH-1:0]
-        metadata_memory [0:DELIVERY_DEPTH-1];
+    (* ram_style = "block" *) 
+    logic [(MACCELL_NUM*PSUM_WIDTH)-1:0] delivery_memory [0:DELIVERY_DEPTH-1];
+    (* ram_style = "block" *) 
+    logic [METADATA_WIDTH-1:0] metadata_memory [0:DELIVERY_DEPTH-1];
     // Keep one read register before splitting tag and mask into output ports.
     logic [METADATA_WIDTH-1:0] delivery_metadata;
 
@@ -61,21 +61,14 @@ module CACC #(
     assign output_width = {16'd0, CACC_D_DATAOUT_SIZE_0[15:0]};
     assign output_height = {16'd0, CACC_D_DATAOUT_SIZE_0[31:16]};
     assign output_channels = {16'd0, CACC_D_DATAOUT_SIZE_1[15:0]};
-    assign output_channel_groups =
-        (output_channels + MACCELL_NUM - 1) / MACCELL_NUM;
-    assign expected_entry_calculation =
-        output_width * output_height * output_channel_groups;
+    assign output_channel_groups = (output_channels + MACCELL_NUM - 1) / MACCELL_NUM;
+    assign expected_entry_calculation = output_width * output_height * output_channel_groups;
 
-    assign cacc_ready = operation_active &&
-                        (memory_count < DELIVERY_DEPTH);
+    assign cacc_ready = operation_active && (memory_count < DELIVERY_DEPTH);
     assign input_fire = cacc_valid && cacc_ready;
     assign output_fire = delivery_valid && delivery_ready;
-    assign prefetch = operation_active &&
-                      (!delivery_valid || delivery_ready) &&
-                      (memory_count != 0);
-    assign delivery_last = delivery_valid &&
-                           ((delivered_entry_count + 1) >=
-                            expected_entry_count);
+    assign prefetch = operation_active && (!delivery_valid || delivery_ready) && (memory_count != 0);
+    assign delivery_last = delivery_valid && ((delivered_entry_count + 1) >= expected_entry_count);
     assign {delivery_tag, delivery_valid_mask} = delivery_metadata;
 
     always_ff @(posedge clk) begin
