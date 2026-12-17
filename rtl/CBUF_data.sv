@@ -128,8 +128,7 @@ module CBUF_data #(
 
             // Added row progression: advance after all active bank pairs are written.
             if (wr_fire) begin
-                if ((((selected_bank_pair + 1) * 2) >= selected_bank_count) ||
-                    (selected_bank_count == 0)) begin
+                if ((((selected_bank_pair + 1) * 2) >= selected_bank_count) || (selected_bank_count == 0)) begin
                     wr_row_addr_q <= (wr_start ? 0 : wr_row_addr_q) + BANK_ADDR_WIDTH'(1);
                     wr_bank_pair <= 0;
                 end else begin
@@ -171,7 +170,7 @@ module CBUF_data #(
 
     // Added physical banks: each bank has an independent address and read enable.
     generate
-        for (genvar bank = 0; bank < BANK_NUM; bank++) begin : g_data_bank
+        for (genvar bank = 0; bank < BANK_NUM; bank++) begin : g_data_bank 
             (* ram_style = "block" *)
             logic [BANK_WIDTH-1:0] mem [0:BANK_DEPTH-1];
 
@@ -180,14 +179,12 @@ module CBUF_data #(
                     rd_data[(bank*BANK_WIDTH)+:BANK_WIDTH] <= 0;
                 end else begin
                     if (wr_fifo_pop && wr_fifo_bank_enable[wr_fifo_rd_ptr][bank]) begin
-                        mem[wr_fifo_addr[wr_fifo_rd_ptr]] <=
-                            wr_fifo_data[wr_fifo_rd_ptr][((bank % 2)*BANK_WIDTH)+:BANK_WIDTH];
+                        mem[wr_fifo_addr[wr_fifo_rd_ptr]] <= wr_fifo_data[wr_fifo_rd_ptr][((bank % 2)*BANK_WIDTH)+:BANK_WIDTH];
                     end
 
                     if (rd_en) begin
                         if (rd_bank_en[bank]) begin
-                            rd_data[(bank*BANK_WIDTH)+:BANK_WIDTH] <=
-                                mem[rd_addr[(bank*BANK_ADDR_WIDTH)+:BANK_ADDR_WIDTH]];
+                            rd_data[(bank*BANK_WIDTH)+:BANK_WIDTH] <= mem[rd_addr[(bank*BANK_ADDR_WIDTH)+:BANK_ADDR_WIDTH]];
                         end else begin
                             rd_data[(bank*BANK_WIDTH)+:BANK_WIDTH] <= 0;
                         end
