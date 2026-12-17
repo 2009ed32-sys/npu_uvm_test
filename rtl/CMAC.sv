@@ -34,8 +34,7 @@ module NPU_CMAC #(
     logic [MACCELL_NUM-1:0] cell_busy;
     logic [(MACCELL_NUM*TAG_WIDTH)-1:0] cell_psum_tag;
 
-    assign operand_ready = (|operand_valid_mask) &&
-                           &(cell_operand_ready | ~operand_valid_mask);
+    assign operand_ready = (|operand_valid_mask)  &&  ( &(cell_operand_ready | ~operand_valid_mask) );
     assign psum_valid = |cell_psum_valid;
     assign psum_valid_mask = cell_psum_valid;
     assign psum_tag = cell_psum_tag[0+:TAG_WIDTH];
