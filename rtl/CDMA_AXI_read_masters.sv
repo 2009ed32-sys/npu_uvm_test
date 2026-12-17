@@ -154,9 +154,7 @@ module CDMA_AXI_read_masters #(
     assign m_weight_axi_rready = 1'b0;
 
     logic unused_weight_axi_inputs;
-    assign unused_weight_axi_inputs = ^{m_weight_axi_arready, m_weight_axi_rid,
-                                        m_weight_axi_rdata, m_weight_axi_rresp,
-                                        m_weight_axi_rlast, m_weight_axi_rvalid};
+    assign unused_weight_axi_inputs = ^{m_weight_axi_arready, m_weight_axi_rid, m_weight_axi_rdata, m_weight_axi_rresp, m_weight_axi_rlast, m_weight_axi_rvalid};
 
 endmodule
 
