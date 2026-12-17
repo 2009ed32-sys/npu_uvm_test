@@ -40,15 +40,11 @@ module SDP #(
                 output_valid_mask <= input_valid_mask;
                 output_tag <= input_tag;
                 output_last <= input_last;
-                for (int cell_index = 0;
-                     cell_index < MACCELL_NUM;
-                     cell_index++) begin
-                    if (relu_enable &&
-                        input_data[(cell_index*DATA_WIDTH)+DATA_WIDTH-1]) begin
+                for (int cell_index = 0; cell_index < MACCELL_NUM; cell_index++) begin
+                    if (relu_enable && input_data[(cell_index * DATA_WIDTH)+DATA_WIDTH-1]) begin
                         output_data[(cell_index*DATA_WIDTH)+:DATA_WIDTH] <= 0;
                     end else begin
-                        output_data[(cell_index*DATA_WIDTH)+:DATA_WIDTH] <=
-                            input_data[(cell_index*DATA_WIDTH)+:DATA_WIDTH];
+                        output_data[(cell_index*DATA_WIDTH)+:DATA_WIDTH] <= input_data[(cell_index*DATA_WIDTH)+:DATA_WIDTH];
                     end
                 end
             end
