@@ -79,9 +79,7 @@ module CBUF_weight #(
         wr_push_bank_enable = 0;
         wr_push_data = 0;
         for (int bank = 0; bank < BANK_NUM; bank++) begin
-            if ((bank >= (selected_bank_pair * 2)) &&
-                (bank < ((selected_bank_pair * 2) + 2)) &&
-                (bank < selected_bank_count)) begin
+            if ((bank >= (selected_bank_pair * 2)) && (bank < ((selected_bank_pair * 2) + 2)) && (bank < selected_bank_count)) begin
                 wr_push_bank_enable[bank] = 1'b1;
             end
         end
@@ -128,8 +126,7 @@ module CBUF_weight #(
 
             // Added row progression: advance after all active bank pairs are written.
             if (wr_fire) begin
-                if ((((selected_bank_pair + 1) * 2) >= selected_bank_count) ||
-                    (selected_bank_count == 0)) begin
+                if ((((selected_bank_pair + 1) * 2) >= selected_bank_count) || (selected_bank_count == 0)) begin
                     wr_row_addr_q <= (wr_start ? 0 : wr_row_addr_q) + BANK_ADDR_WIDTH'(1);
                     wr_bank_pair <= 0;
                 end else begin
