@@ -124,8 +124,7 @@ module CDMA_weight_load #(
         if (weight_request_beats > weight_boundary_beats) weight_request_beats = weight_boundary_beats;
     end
     assign axi_req_len = weight_request_beats - 1'b1;
-    assign axi_req_valid = (p_weight_state == S_LOAD) && (weight_load_burst_counter != 0) &&
-                           weight_cbuf_idle && !weight_request_active && !weight_err && !weight_boundary_error;
+    assign axi_req_valid = (p_weight_state == S_LOAD) && (weight_load_burst_counter != 0) && weight_cbuf_idle && !weight_request_active && !weight_err && !weight_boundary_error;
     assign axi_req_fire = axi_ready && axi_req_valid;
     assign axi_done_ready = (p_weight_state == S_LOAD) && weight_request_active && weight_cbuf_idle;
     assign weight_done_fire = axi_done_valid && axi_done_ready;
@@ -141,10 +140,8 @@ module CDMA_weight_load #(
 
     assign weight_err = weight_err_q || (weight_done_fire && axi_data_err);
 
-    assign next_chunk_word_count = (weight_remaining_words > weight_chunk_word_limit)
-                                 ? weight_chunk_word_limit : weight_remaining_words;
-    assign next_chunk_burst_count = (weight_remaining_bursts > weight_chunk_burst_limit)
-                                  ? weight_chunk_burst_limit : weight_remaining_bursts;
+    assign next_chunk_word_count = (weight_remaining_words > weight_chunk_word_limit) ? weight_chunk_word_limit : weight_remaining_words;
+    assign next_chunk_burst_count = (weight_remaining_bursts > weight_chunk_burst_limit) ? weight_chunk_burst_limit : weight_remaining_bursts;
 
     assign weight_cbuf_wr_count = (p_weight_state == S_REPEAT) ? next_chunk_burst_count : weight_load_burst_counter;
     assign weight_cbuf_wr_start = ((p_weight_state == S_READY) && (n_weight_state == S_LOAD)) || ((p_weight_state == S_REPEAT) && (n_weight_state == S_LOAD));
