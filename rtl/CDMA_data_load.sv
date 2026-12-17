@@ -118,8 +118,7 @@ module CDMA_data_load #(
         if (data_request_beats > data_boundary_beats) data_request_beats = data_boundary_beats;
     end
     assign axi_req_len = data_request_beats - 1'b1;
-    assign axi_req_valid = (p_data_state == S_LOAD) && (data_load_burst_counter != 0) &&
-                           cbuf_idle && !data_request_active && !data_err && !data_boundary_error;
+    assign axi_req_valid = (p_data_state == S_LOAD) && (data_load_burst_counter != 0) && cbuf_idle && !data_request_active && !data_err && !data_boundary_error;
     assign axi_req_fire = axi_ready && axi_req_valid;
     assign axi_done_ready = (p_data_state == S_LOAD) && data_request_active && cbuf_idle;
     assign data_done_fire = axi_done_valid && axi_done_ready;
@@ -131,19 +130,11 @@ module CDMA_data_load #(
 
     assign data_channel_count = DATA_CHANNEL_COUNT[7:0];
 
-    assign data_bursts_per_position =
-        (data_channel_count == 0) ? 1 : (data_channel_count + 31) >> 5;
-    assign data_refill_command_valid =
-        (data_refill_position_count != 0) &&
-        (data_refill_position_count <= CBUF_ADDR_DEPTH) &&
-        (data_channel_count <= 64);
+    assign data_bursts_per_position = (data_channel_count == 0) ? 1 : (data_channel_count + 31) >> 5;
+    assign data_refill_command_valid = (data_refill_position_count != 0) && (data_refill_position_count <= CBUF_ADDR_DEPTH) && (data_channel_count <= 64);
     // The first chunk starts from input position zero without a CSC refill request.
-    assign initial_chunk_command_valid =
-        (data_total_positions != 0) &&
-        (data_channel_count != 0) &&
-        (data_channel_count <= 64);
-    assign data_refill_ready =
-        (p_data_state == S_REPEAT) && cbuf_ready;
+    assign initial_chunk_command_valid = (data_total_positions != 0) && (data_channel_count != 0) && (data_channel_count <= 64);
+    assign data_refill_ready = (p_data_state == S_REPEAT) && cbuf_ready;
     assign data_refill_fire = data_refill_valid && data_refill_ready;
     // Keep CDMA available for backward refills until CSC releases the operation.
     assign data_release_ready = (p_data_state == S_REPEAT);
@@ -151,8 +142,7 @@ module CDMA_data_load #(
 
     assign data_err = data_err_q || (data_done_fire && axi_data_err);
     assign cbuf_wr_count = data_load_burst_counter;
-    assign cbuf_wr_start =
-        (p_data_state == S_START) && cbuf_ready;
+    assign cbuf_wr_start = (p_data_state == S_START) && cbuf_ready;
 
     //fsm
     always_comb begin
